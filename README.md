@@ -1,44 +1,126 @@
-# HyperHalo — HyperOS 4 任意门 Root 模块
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/banner-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/banner-light.png" />
+  <img alt="HyperHalo" src="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/banner-light.png" width="100%" />
+</picture>
 
-基于 **LSPosed (libxposed API 102) + Miuix (Compose)** 构建的 HyperOS 4 跨应用任意门模块（原 `HyperPortal`），面向具备 Root 权限的设备。深度接入系统传送门抓取与底层指针接管，实现长按即提、单指连续拖拽、智感握持双侧弹出、文字大爆炸、跨应用动图原图抓取、**HyperLight SFG 柔光玻璃侧边栏**与多应用自由小窗直达。
+<p>
+  <a href="https://github.com/SednaMi/HyperHalo/releases/latest">
+    <img src="https://img.shields.io/github/v/release/SednaMi/HyperHalo?style=flat-square&color=111318&label=Release" alt="Release" />
+  </a>
+  <a href="https://github.com/SednaMi/HyperHalo/releases">
+    <img src="https://img.shields.io/github/downloads/SednaMi/HyperHalo/total?style=flat-square&color=4B5563&label=Downloads" alt="Downloads" />
+  </a>
+  <a href="https://github.com/SednaMi/HyperHalo/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/SednaMi/HyperHalo?style=flat-square&color=4B5563&label=License" alt="License" />
+  </a>
+</p>
 
+HyperHalo 是一个面向 Root 设备的 HyperOS 4 跨应用任意门模块，基于 **LSPosed（libxposed API 102）** 与 **Miuix Compose** 构建。它在保留宿主应用原生长按菜单的同时，把长按识别、单指拖拽、多卡片收集、文字大爆炸与自由小窗串联成一次连贯操作。
 
-## 核心特性
+- [下载最新版本](https://github.com/SednaMi/HyperHalo/releases/latest) · [更新日志](https://github.com/SednaMi/HyperHalo/blob/main/CHANGELOG.md) · [反馈问题](https://github.com/SednaMi/HyperHalo/issues/new/choose)
 
-1. **Modern libxposed API 102 架构与开机预热**：
-   - 采用 `META-INF/xposed/*` 现代模块声明与 `XposedServiceHelper` 远程配置同步，兼容最新 LSPosed（无 legacy API 警告）。
-   - 支持开机/覆盖安装自动预热（`BootWarmupReceiver`）与应用内一键检查 GitHub Releases 更新（`UpdateChecker`）。
-2. **双阶段可中断长按触发 + 超级小爱流光光圈**：
-   - 接入 `com.miui.contentextension` 精准获取长按文字/图片内容及实际组件边界。
-   - 先保留目标 App 原生长按菜单，同时在内容外框亮起可中断的流光充能光圈；移动手指或提前松手立即取消，充能完成后无缝接管触摸。
-3. **智感握持双侧边栏 + HyperLight SFG 柔光玻璃**：
-   - 完整接入官方 **HyperLight SFG API v1**（`HyperLightSoftGlassClient`）与澎湃 OS 4 底层硬件 `MiGlass` 柔光玻璃，外框 `20dp` 平滑超椭圆圆角 + `11/46` 同心图标圆角，无黑角裁切，支持 `ContentObserver` 实时跟随 HyperLight 预设/滑杆同步。
-   - **智感握持**（`SmartHoldSideResolver`）：根据手势方向与位置自动决定左/右侧弹出，并支持拖拽中途带防抖迟滞切换侧边。
-   - 底部用双层蚀刻玻璃分割线隔出固定微磨砂「文字大爆炸 / 复制」区；上方应用区支持自定义拖拽排序、规则启停、JSON 导入导出、高刷渐进加速滚动与上下边缘渐隐。
-4. **文字大爆炸与防过审网址直达**：
-   - 拖入「文字大爆炸」后自动智能分词并高亮 URL；支持单指滑动连选与回滑实时取消、高对比度已选词高亮、底部自适应预选预览卡片（`112dp`～`maxWidth`，最多 3 行）以及拖回大爆炸二次炸词。
-   - 针对 HyperLight 玻璃模式提供高可读性面板调优与流畅的展开/弹出过渡动画。
-   - 自动清洗因防过审而在链接中穿插的 Emoji / `[表情]` 隔断，拖给默认浏览器即可直达打开。
-5. **跨应用动图原图抓取（抖音 / QQ / 微信）与系统 Toast**：
-   - 支持抖音（Fresco / HEIF 序列，自动过滤评论区加载动画与占位层）、QQ（URLDrawable / Libra GIF）、微信（`MMAnimateView` / `MMGIFJNI` / `MMWXGFJNI`）动图无损直出或 GIF89a 转码保存至相册。
-   - 保存到相册与复制文本均通过 `system_server` 稳定弹出系统 Toast。
-6. **跨应用自由小窗直达**：
-   - 在 `system_server` 中通过 `MiuiMultiWindowUtils`（兜底 AOSP Freeform）以自由小窗拉起目标 App，支持 Gemini 两跳接力与淘宝、京东、拼多多、网易云音乐、高德地图等搜词直达。
+## 实机预览
 
-## 构建与启用
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/showcase-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/showcase-light.png" />
+  <img alt="HyperHalo 实机预览" src="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/showcase-light.png" width="100%" />
+</picture>
 
-1. 使用 Android Studio 或命令行构建：
-   ```bash
-   ./gradlew :app:assembleRelease
-   ```
-2. 安装生成的 APK（若此前安装过旧包名 `com.hyperhalo` 的 `v0.4.0` 及以前版本，请先导出规则并卸载旧版，再安装当前 `io.github.sednami.hyperhalo` 正式包，以支持 LSPosed 官方仓库直接更新）。
-3. 在 **LSPosed** 中启用 **HyperHalo**，勾选作用域：
-   - `系统框架`（`system`）
-   - `传送门`（`com.miui.contentextension`）
-   - 抖音、QQ、微信等需要动图/长按增强抓取的第三方应用。
-4. 重启设备以使系统框架与传送门 Hook 生效。
-5. 打开 HyperHalo，授予「悬浮窗权限」，即可在任意支持长按识别的页面长按拖拽体验。
+## 工作方式
 
-## 开源协议
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/workflow-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/workflow-light.png" />
+  <img alt="HyperHalo 交互链路" src="https://raw.githubusercontent.com/SednaMi/HyperHalo/main/docs/assets/workflow-light.png" width="100%" />
+</picture>
 
-本项目基于 [GNU General Public License v3.0 (GPL-3.0)](LICENSE) 开源。任何引用、修改或二次分发本项目代码的衍生作品，均须注明出处并以兼容的 GPL-3.0 协议开源。
+## 主要能力
+
+- **长按充能与单指接管**：接入系统传送门（`com.miui.contentextension`）与宿主边界识别。长按时先保留原生长按菜单，内容边缘亮起可中断光圈，移动手指或松手即取消；充能完成后由 `system_server` 接管触摸，单指即可拖出。
+- **多卡片中转站与侧边栏联动**：支持在 QQ、微信、小红书等应用内连续抓取多张图片、动图和文字，统一收进悬浮中转站；拉出系统侧边栏时，中转站悬浮球会直接贴合在侧边栏下方，方便批量拖拽发送。
+- **HyperLight 柔光玻璃与智感握持**：接入官方 HyperLight SFG API v1 与澎湃底层 `MiGlass` 柔光玻璃，支持 `ContentObserver` 跟随系统滑杆同步。侧边栏根据握持位置自动切换左右弹出，应用列表支持拖拽排序与 JSON 导入导出。
+- **文字大爆炸与快捷胶囊**：拖入大爆炸后自动分词并高亮链接，支持单指滑动正反连选与二次炸词；悬浮胶囊内置汇率/单位换算、中英快译、离线二维码解码、验证码/取件码/日程提取，以及防过审 Emoji 链接清洗直达。
+- **跨应用动图原图抓取与自动清理**：支持微信、QQ、抖音动图原图直出或 GIF89a 转码保存至相册，并通过 `system_server` 弹出系统 Toast。分享或拖拽写入 MediaStore 的临时图片会在离开目标应用后尽早清理，并由系统在 20 秒后兜底唤醒删除。
+- **自由小窗直达**：在 `system_server` 内拉起自由小窗并放行 `MIUIOP(10021)` 后台弹窗限制，支持 Gemini 两跳接力与主流应用搜词直达。
+
+## 安装与启用
+
+### 环境要求
+
+- HyperOS 4（Android 12 / API 31 及以上）
+- Root（KernelSU / KernelSU Next / Magisk / APatch）
+- 支持 Modern libxposed API 102 的 LSPosed
+
+### 步骤
+
+1. 前往 [Releases](https://github.com/SednaMi/HyperHalo/releases/latest) 下载最新的正式签名 APK 并安装。
+2. 在 **LSPosed** 中启用 **HyperHalo**，按下方表格勾选作用域。
+3. **重启手机**，使系统框架、传送门与宿主 Hook 生效。
+4. 打开 HyperHalo 授予「悬浮窗权限」，即可在支持的页面长按测试。
+
+> [!NOTE]
+> - 涉及 `system_server` 改动的版本更新或调整作用域后，需要重启一次手机。
+> - 如果此前安装过旧包名 `com.hyperhalo`（`v0.4.0` 及以前），请先导出规则并卸载旧版，再安装当前 `io.github.sednami.hyperhalo` 正式包。
+
+### 作用域说明
+
+与 [`scope.list`](https://github.com/SednaMi/HyperHalo/blob/main/app/src/main/resources/META-INF/xposed/scope.list) 保持一致：
+
+| 级别 | 应用 / 组件 | 包名 | 说明 |
+| :--- | :--- | :--- | :--- |
+| 必选 | 系统框架 | `system` | 指针接管、自由小窗、跨进程桥接、系统 Toast、临时图定时清理 |
+| 必选 | 传送门 | `com.miui.contentextension` | 长按图文内容与组件边界回传 |
+| 推荐 | 手机管家 | `com.miui.securitycenter` | 系统侧边栏位置识别与中转站贴边联动 |
+| 按需 | 微信 | `com.tencent.mm` | 多卡片抓取、动图/表情提取、扫码联动 |
+| 按需 | QQ / TIM | `com.tencent.mobileqq`、`com.tencent.tim` | 轻量安全模式多卡片抓取与动图提取 |
+| 按需 | 小红书 | `com.xingin.xhs` | 多卡片抓取与长按增强 |
+| 按需 | 抖音 | `com.ss.android.ugc.aweme` | 动图原图抓取（自动过滤加载动画与占位层） |
+| 按需 | 哔哩哔哩 | `tv.danmaku.bili` | 多卡片抓取与长按增强 |
+| 按需 | 网易云音乐 | `com.netease.cloudmusic` | 多卡片抓取与长按增强 |
+| 按需 | 知乎 | `com.zhihu.android` | 多卡片抓取与长按增强 |
+| 按需 | 微博 | `com.sina.weibo` | 多卡片抓取与长按增强 |
+
+## 常见问题
+
+<details>
+<summary>在设置里点「检查更新」提示 HTTP 403 怎么办？</summary>
+
+GitHub 对未登录访问 `api.github.com` 限制每个出口 IP 每小时 60 次请求。如果手机连接了多人共用的代理节点，换一个较少人使用的节点或切回移动数据重试即可。
+
+</details>
+
+<details>
+<summary>分享图片到其他应用后，相册里会不会留下临时文件？</summary>
+
+不会长期残留。模块会在离开目标应用后尝试提前清理，同时由 `system_server` 在 20 秒后兜底唤醒清理，即使 HyperHalo 进程已被后台回收也能删干净。
+
+</details>
+
+<details>
+<summary>遇到问题如何提交有效反馈？</summary>
+
+在 **HyperHalo → 设置 → 导出诊断日志** 获取日志后，前往 [Issues](https://github.com/SednaMi/HyperHalo/issues/new/choose) 选择对应表单填写设备信息、版本号与复现步骤（上传前注意隐去个人隐私）。
+
+</details>
+
+## 从源码构建
+
+需要 JDK 17 与 Android SDK（`compileSdk 37` / `minSdk 31`）：
+
+```bash
+./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleRelease
+```
+
+## 相关文档与开源协议
+
+- [更新日志 (CHANGELOG)](https://github.com/SednaMi/HyperHalo/blob/main/CHANGELOG.md)
+- [待办与问题跟踪 (TODO)](https://github.com/SednaMi/HyperHalo/blob/main/docs/TODO.md)
+- [参与贡献 (CONTRIBUTING)](https://github.com/SednaMi/HyperHalo/blob/main/CONTRIBUTING.md)
+- [安全与隐私说明 (SECURITY)](https://github.com/SednaMi/HyperHalo/blob/main/SECURITY.md)
+
+本项目基于 [GNU General Public License v3.0](https://github.com/SednaMi/HyperHalo/blob/main/LICENSE) 开源。任何引用、修改或二次分发本项目代码的衍生作品，均须注明出处并以兼容的 GPL-3.0 协议开源。
+
+鸣谢：[Miuix](https://github.com/compose-miuix-ui/miuix) · [libxposed](https://github.com/libxposed/api) · [ZXing](https://github.com/zxing/zxing)
